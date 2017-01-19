@@ -60,4 +60,27 @@ This will take a whole while. Then the executables will be in build/release/src/
 Remember to repeat this process using Linux 64b, 32b and apple. The executables are not the same.  
   
 ###Windows  
-I'm unable of compiling c++ in windows because cmake doesn't find C nor CXX of my Visual Studio installation. thanks mocosoft.
+For Windows compiling, I had to install a virutal machine with Windows 7 Ultimate, and install old versions of:  
++ CMake 3.7.2
++ Boost 1.5.6
++ Visual Studio 12 2013
+  
+*I installed everything at it's default locations.
+*Then entered at `C:\local\boost_1_56_0` and executed `bjam.exe`, and then, `b2.exe`.  
+*Once they had finished, I copied `C:\local\boost_1_56_0` to `C:\boost_1_56_0`.  
+*Later, in `C:\Users\Anibal\Downloads\` I downloaded the ZIP of the master branch of this repository (I didn't wanted to install git), and unzipped it.
+*Entered the folder and Modified the `CMakeLists.txt`, the one in the root, **not** the one inside `src`. Added the following lines:  
+Before:  
+``110 if(STATIC)
+  111 set(Boost_USE_STATIC_LIBS ON)
+  112 set(Boost_USE_STATIC_RUNTIME ON)
+113 endif()``  
+  
+After:  
+``110 if(STATIC)
+  111 set(BOOST_ROOT C:/boost_1_56_0/)
+  112 set(Boost_USE_STATIC_LIBS ON)
+  113 set(Boost_USE_STATIC_RUNTIME ON)
+  114 add_definitions(-DBOOST_ALL_NO_LIB)
+115 endif()``
+
