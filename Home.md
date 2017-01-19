@@ -5,10 +5,10 @@ I want this wiki to be a light guide in the process of configuration and launchi
 If you are looking in this guide to compile successfully your coin, open the above link and follow it's steps, bellow there are only aclarations until the end of that guide.  
 
 ##Name Your Coin  
-`— in src/CMakeList.txt file — set_property(TARGET daemon PROPERTY OUTPUT_NAME "YOURCOINNAMEd")`
-`Example: `
-`set_property(TARGET daemon PROPERTY OUTPUT_NAME "furiouscoind")`  
-`Note: You should also change the repository name.`  
+`— in src/CMakeList.txt file — set_property(TARGET daemon PROPERTY OUTPUT_NAME "YOURCOINNAMEd")
+Example: 
+set_property(TARGET daemon PROPERTY OUTPUT_NAME "furiouscoind")
+Note: You should also change the repository name.`  
 1º That means, in CMakeList.txt file **inside** the src directory, there is other one in root, but that's not this one.  
 2º where it says furiouscoind, my coin is MonetaryEquivalentCurrencyd. It allways have to end with a **d** there.  
 3º You should at this point change the name of the github repository to your coin's name.  
