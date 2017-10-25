@@ -4,7 +4,7 @@ I want this wiki to be a light guide in the process of configuration and launchi
 
 If you are looking in this guide to compile successfully your coin, open the above link and follow it's steps, bellow there are only aclarations until the end of that guide.  
 
-##Name Your Coin  
+## Name Your Coin  
 `— in src/CMakeList.txt file — set_property(TARGET daemon PROPERTY OUTPUT_NAME "YOURCOINNAMEd")
 Example: 
 set_property(TARGET daemon PROPERTY OUTPUT_NAME "furiouscoind")
@@ -13,10 +13,10 @@ Note: You should also change the repository name.`
 2º where it says furiouscoind, my coin is MonetaryEquivalentCurrencyd. It allways have to end with a **d** there.  
 3º You should at this point change the name of the github repository to your coin's name.  
   
-##Emission Logic  
+## Emission Logic  
 Play with the graph an the end of the section before changing these values, and don't change the emission formula unless you know what you are doing.  
   
-##Networking  
+## Networking  
 `Network identifier — src/P2p/P2pNetworks.h`
 `This identifier is used for network packages in order not to mix two different cryptocoin networks. Change all bytes to random values for your network:`
 `const static boost::uuids::uuid CRYPTONOTE_NETWORK = { { 0xA1, 0x1A, 0xA1, 0x1A, 0xA1, 0x0A, 0xA1, 0x0A, 0xA0, 0x1A, 0xA0, 0x1A, 0xA0, 0x1A, 0xA1, 0x1A } };`  
@@ -31,17 +31,17 @@ The values at the end can be any random Hex value, I made an easy generator in j
 `};`  
 That is the IP of the VPS/Dedicated Server where this daemon will be running permanently, the end numbers after the ":" aka. port, is the `P2P_DEFAULT_PORT` you should have set before.  
   
-##Genesis Block  
+## Genesis Block  
 This is the tricky part, if you want your coin to be portable, you will have to compile these binaries for every system (Linux, Apple, Windows), ARM should be here, but it isn't, if you modify the files to make it compile in ARM before I do, please, let me know sending me a mail, doesn't matter how many years have passed since I wrote this: `anbal.mc@hotmail.com`  
   
-###Changes I made to fix error of compilation
+### Changes I made to fix error of compilation
 in `src/CMakeLists.txt` at line 64 you have to put `common` flag just before `System`, as stated in this issue: <https://github.com/cryptonotefoundation/cryptonote/issues/9> and fix: <https://github.com/cryptonotefoundation/cryptonote/pull/17>  
 Changes at line 64  
 Original: `target_link_libraries(ConnectivityTool CryptoNoteCore Common Logging Crypto P2P Rpc Http Serialization System ${Boost_LIBRARIES})`  
 Modified: `target_link_libraries(ConnectivityTool CryptoNoteCore Logging Crypto P2P Rpc Http Serialization Common System ${Boost_LIBRARIES})`  
 MonetaryEquivalentCurrency fork have this change.  
   
-###*nix (Linux, Apple)  
+### *nix (Linux, Apple)  
 I will post the terminal commands I wrote in my linux (Lubuntu 16.04 LTS), I doesn't have an Apple, but I think it's rather similar.  
   
 Dependencies: gcc, g++, Boost, CMake  
@@ -59,7 +59,7 @@ This will take a whole while. Then the executables will be in build/release/src/
   
 Remember to repeat this process using Linux 64b, 32b and apple. The executables are not the same.  
   
-###Windows  
+### Windows  
 For Windows compiling, I had to install a virutal machine with Windows 7 Ultimate, and install old versions of:  
 + CMake 3.7.2
 + Boost 1.5.6
